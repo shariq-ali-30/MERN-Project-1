@@ -1,0 +1,31 @@
+import express from "express";
+import dotenv from "dotenv";
+import {errorHandler} from "./middleware/middleware.js";
+import connectDB from "./db/connect.js";
+import authRoutes from "./routes/authRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.send("API is running...");
+});
+
+// Authentication Routes
+app.use("/api/auth", authRoutes);
+
+// User Routes
+app.use("/api/users", userRoutes);
+
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`);
+  connectDB();
+});
+
+
+// Error Middleware
+app.use(errorHandler);
