@@ -1,58 +1,21 @@
 import mongoose from "mongoose";
 
-const restaurantSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        required: true
-    },
-    address: {
-        type: String,
-        required: true
-    },
-    phone: {
-        type: String,
-        required: true
-    },
-    email: {
-        type: String,
-        required: true
-    },
-    website: {
-        type: String,
-        required: true
-    },
-    logo: {
-        type: String,
-        required: true
-    },
-    banner: {
-        type: String,
-        required: true
-    },
-    description: {
-        type: String,
-        required: true
-    },
-    rating: {
-        type: Number,
-        required: true
-    },
-    reviews: {
-        type: Array,
-        required: true
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
-    },
-    updatedAt: {
-        type: Date,
-        default: Date.now
-    },
-    openingHours: {
-        type: String,
-        required: true
-    }
-});
+const restaurantSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 120 },
+    address: { type: String, required: true, trim: true, maxlength: 500 },
+    phone: { type: String, required: true, trim: true, maxlength: 25 },
+    email: { type: String, required: true, trim: true, lowercase: true },
+    website: { type: String, trim: true, default: "" },
+    logo: { type: String, trim: true, default: "" },
+    banner: { type: String, trim: true, default: "" },
+    description: { type: String, trim: true, maxlength: 2000, default: "" },
+    rating: { type: Number, min: 0, max: 5, default: 0 },
+    reviews: { type: [mongoose.Schema.Types.Mixed], default: [] },
+    openingHours: { type: mongoose.Schema.Types.Mixed, default: {} },
+  },
+  { timestamps: true }
+);
 
-export default mongoose.model("Restaurant", restaurantSchema);
+const Restaurant = mongoose.models.Restaurant || mongoose.model("Restaurant", restaurantSchema);
+export default Restaurant;

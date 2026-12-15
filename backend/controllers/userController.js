@@ -1,93 +1,94 @@
 import User from "../models/user.js";
+import { getPagination, normalizeEmail, escapeRegex } from "../utils/domain.js";
+import httpError from "../utils/httpError.js";
 
-// Get all users
+const publicFields = "-password -emailOtp -emailOtpExpires -resetPasswordToken -resetPasswordExpiry -tokenVersion";
+
 const getAllUsers = async (req, res, next) => {
   try {
-    const users = await User.find();
-    res.status(200).json({ status: "success", data: users });
-  } catch (error) {
-    next(error);
-  }
+    const { page, limit, skip } = getPagination(req.query);
+    const filter = {};
+    if (req.query.role && ["user", "staff", "admin"].includes(req.query.role)) filter.role = req.query.role;
+    if (req.query.q) {
+      const q = escapeRegex(String(req.query.q).trim());
+      filter.$or = [{ username: new RegExp(q, "i") }, { email: new RegExp(q, "i") }];
+    }
+    const [users, total] = await Promise.all([
+      User.find(filter).select(publicFields).sort({ createdAt: -1 }).skip(skip).limit(limit),
+      User.countDocuments(filter),
+    ]);
+    res.status(200).json({ success: true, users, pagination: { page, limit, total, pages: Math.ceil(total / limit) } });
+  } catch (error) { next(error); }
 };
 
-// Get single user
 const getSingleUser = async (req, res, next) => {
   try {
-    const { id } = req.params;
-    const user = await User.findById(id);
-
-    if (!user) {
-      throw new Error("User not found")
-    }
-
-    res.status(200).json({success: true, user})
-  } catch (error) {
-    next(error);
-  }
+    const user = await User.findById(req.params.id).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
+    res.status(200).json({ success: true, user });
+  } catch (error) { next(error); }
 };
 
-// Update user
 const updateUser = async (req, res, next) => {
   try {
-    const { id } = req.params;
-    const user = await User.findByIdAndUpdate(id, req.body, { new: true });
-    
-    if (!user) {
-      throw new Error("User not found")
+    const updates = {};
+    if (req.body.username !== undefined) updates.username = String(req.body.username).trim();
+    if (req.body.phone !== undefined) updates.phone = String(req.body.phone).trim();
+    if (req.body.isActive !== undefined) {
+      if (typeof req.body.isActive !== "boolean") throw httpError(400, "isActive must be a boolean");
+      updates.isActive = req.body.isActive;
     }
-    
+    if (req.body.email !== undefined) {
+      updates.email = normalizeEmail(String(req.body.email));
+      updates.emailVerified = false;
+    }
+    const user = await User.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true, runValidators: true }).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
     res.status(200).json({ success: true, user });
-  } catch (error) {
-    next(error);
-  }
+  } catch (error) { next(error); }
 };
 
-// Delete user
+const updateUserRole = async (req, res, next) => {
+  try {
+    const { role } = req.body;
+    if (!["user", "staff", "admin"].includes(role)) throw httpError(400, "Role must be user, staff or admin");
+    if (req.params.id === req.user._id.toString()) throw httpError(400, "You cannot change your own role");
+    const user = await User.findByIdAndUpdate(req.params.id, { $set: { role } }, { new: true, runValidators: true }).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
+    res.status(200).json({ success: true, message: "User role updated successfully", user });
+  } catch (error) { next(error); }
+};
+
 const deleteUser = async (req, res, next) => {
   try {
-    const { id } = req.params;
-    const user = await User.findByIdAndDelete(id);
-    
-    if (!user) {
-      throw new Error("User not found")
-    }
-    
-    res.status(200).json({ success: true, user });
-  } catch (error) {
-    next(error);
-  }
+    if (req.params.id === req.user._id.toString()) throw httpError(400, "You cannot delete your own account from this endpoint");
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      { $set: { isActive: false }, $inc: { tokenVersion: 1 } },
+      { new: true }
+    ).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
+    res.status(200).json({ success: true, message: "User account deactivated successfully", user });
+  } catch (error) { next(error); }
 };
 
-// Get profile
 const getProfile = async (req, res, next) => {
   try {
-    const id = req.user.id;
-    const user = await User.findById(id);
-    
-    if (!user) {
-      throw new Error("User not found")
-    }
-    
+    const user = await User.findById(req.user._id).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
     res.status(200).json({ success: true, user });
-  } catch (error) {
-    next(error);
-  }
+  } catch (error) { next(error); }
 };
 
-// Update profile
 const updateProfile = async (req, res, next) => {
   try {
-    const id = req.user.id;
-    const user = await User.findByIdAndUpdate(id, req.body, { new: true });
-    
-    if (!user) {
-      throw new Error("User not found")
-    }
-    
+    const updates = {};
+    if (req.body.username !== undefined) updates.username = String(req.body.username).trim();
+    if (req.body.phone !== undefined) updates.phone = String(req.body.phone).trim();
+    const user = await User.findByIdAndUpdate(req.user._id, { $set: updates }, { new: true, runValidators: true }).select(publicFields);
+    if (!user) throw httpError(404, "User not found");
     res.status(200).json({ success: true, user });
-  } catch (error) {
-    next(error);
-  }
+  } catch (error) { next(error); }
 };
 
-export { getAllUsers, getSingleUser, updateUser, deleteUser, getProfile, updateProfile };
+export { getAllUsers, getSingleUser, updateUser, updateUserRole, deleteUser, getProfile, updateProfile };
