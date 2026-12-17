@@ -1,7 +1,6 @@
 import "./globals.css";
 import { Providers } from "@/components/providers";
-import SiteHeader from "@/components/site-header";
-import SiteFooter from "@/components/site-footer";
+import SiteChrome from "@/components/site-chrome";
 
 export const metadata = {
   title: {
@@ -13,12 +12,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Providers>
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>
     </html>

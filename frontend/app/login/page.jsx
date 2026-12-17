@@ -21,7 +21,7 @@ export default function LoginPage() {
     try {
       const result = await login(form);
       const next = new URLSearchParams(window.location.search).get("next");
-      router.push(next && next.startsWith("/") ? next : result.user?.role === "admin" ? "/admin" : "/account/orders");
+      router.push(next && next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : result.user?.role === "admin" ? "/admin" : result.user?.role === "staff" ? "/admin/orders" : "/account/orders");
     } catch (err) { setError(err.message); }
     finally { setLoading(false); }
   }

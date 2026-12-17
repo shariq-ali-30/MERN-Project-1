@@ -1,4 +1,4 @@
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5500/api").replace(/\/$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
 
 export async function api(path, options = {}) {
   const token = options.token || (typeof window !== "undefined" ? window.localStorage.getItem("dineflow_token") : null);

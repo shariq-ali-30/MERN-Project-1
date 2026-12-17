@@ -46,7 +46,7 @@ function CartContent() {
             })}
             <Link href="/menu" className="continue-shopping">← Continue exploring the menu</Link>
           </div>
-          <aside className="cart-summary"><span className="eyebrow">A little summary</span><h2>Your order</h2><div className="summary-line"><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div className="summary-line"><span>Delivery</span><span className="summary-muted">Calculated at checkout</span></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div><Link href="/checkout" className="btn btn-dark checkout-button">Continue to checkout <ArrowRight size={16} /></Link><p>Delivery fee, if applicable, will be added by the kitchen. You will not be charged online.</p></aside>
+          <aside className="cart-summary"><span className="eyebrow">A little summary</span><h2>Your order</h2><div className="summary-line"><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div className="summary-line"><span>Delivery</span><span className="summary-muted">Calculated at checkout</span></div><div className="summary-total"><span>Order subtotal</span><strong>{money(subtotal)}</strong></div><Link href="/checkout" className="btn btn-dark checkout-button">Continue to checkout <ArrowRight size={16} /></Link><p>Delivery charges, where applicable, are added by the restaurant. You will not be charged online.</p></aside>
         </div>
       )}
     </section>

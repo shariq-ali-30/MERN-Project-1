@@ -3,25 +3,32 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
 import { useAuth } from "@/components/providers";
 
-export default function RequireAuth({ children, admin = false }) {
-  const { user, loading, isAdmin } = useAuth();
+export default function RequireAuth({ children, admin = false, staff = false }) {
+  const { user, loading, isAdmin, isStaff } = useAuth();
   const router = useRouter();
+  const allowed = admin ? isAdmin : staff ? isStaff : Boolean(user);
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/login?next=" + encodeURIComponent(window.location.pathname));
-    if (!loading && user && admin && !isAdmin) router.replace("/");
-  }, [loading, user, admin, isAdmin, router]);
+    if (loading) return;
+    if (!user) {
+      const next = window.location.pathname + window.location.search;
+      router.replace("/login?next=" + encodeURIComponent(next));
+      return;
+    }
+    if (!allowed) router.replace("/");
+  }, [loading, user, allowed, router]);
 
-  if (loading || !user || (admin && !isAdmin)) {
+  if (loading || !user || !allowed) {
     return (
       <div className="container-shell page-body">
-        <div className="empty-state">
-          <div className="loading-line" />
-          <h3>Just a moment</h3>
-          <p>We are checking your account access.</p>
-          <Link href="/login" className="text-link">Go to sign in</Link>
+        <div className="empty-state" role="status" aria-live="polite">
+          <ShieldCheck size={30} aria-hidden="true" />
+          <h3>Checking your access</h3>
+          <p>We're making sure this part of the restaurant is ready for your account.</p>
+          <Link href={user ? "/" : "/login"} className="btn btn-outline">{user ? "Back to the website" : "Go to sign in"}</Link>
         </div>
       </div>
     );

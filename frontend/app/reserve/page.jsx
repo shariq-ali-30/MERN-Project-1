@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarDays, Clock3, Users, CheckCircle2 } from "lucide-react";
 import PageHero from "@/components/page-hero";
@@ -48,7 +48,7 @@ function ReservationForm() {
   return (
     <form className="reservation-form" onSubmit={submit}>
       <div className="form-field"><label htmlFor="customerName">Your name</label><input id="customerName" className="input-control" name="customerName" value={form.customerName} onChange={update} required minLength={2} maxLength={80} placeholder="How should we welcome you?" /></div>
-      <div className="form-field"><label htmlFor="phone">Contact number</label><input id="phone" className="input-control" name="phone" value={form.phone} onChange={update} required maxLength={25} placeholder="+92 300 123 4567" /></div>
+      <div className="form-field"><label htmlFor="phone">Contact number</label><input id="phone" className="input-control" name="phone" value={form.phone} onChange={update} required maxLength={25} placeholder="+92 300 123 4567" /><small className="form-note">We'll use this if our team needs to confirm a detail about your table.</small></div>
       <div className="reservation-fields-three">
         <div className="form-field"><label htmlFor="guests">Guests</label><div className="field-with-icon"><Users size={16} /><select id="guests" className="input-control" name="guests" value={form.guests} onChange={update}>{Array.from({ length: 20 }, (_, index) => index + 1).map(number => <option key={number} value={number}>{number} {number === 1 ? "guest" : "guests"}</option>)}</select></div></div>
         <div className="form-field"><label htmlFor="reservationDate">Date</label><div className="field-with-icon"><CalendarDays size={16} /><input id="reservationDate" type="date" className="input-control" name="reservationDate" value={form.reservationDate} onChange={update} required min={today} max={maxDate} /></div></div>

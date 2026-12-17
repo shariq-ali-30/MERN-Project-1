@@ -43,7 +43,7 @@ function CheckoutForm() {
         </div>
         {form.fulfillmentMethod === "delivery" && <div className="form-field checkout-address"><label htmlFor="deliveryAddress">Delivery address</label><textarea id="deliveryAddress" className="input-control" required maxLength={500} placeholder="House, street, area and any helpful directions" value={form.deliveryAddress} onChange={event => setForm({ ...form, deliveryAddress: event.target.value })} /></div>}
         <div className="checkout-step-heading"><span>02</span><div><h2>Your details</h2><p>So our team knows where to find you.</p></div></div>
-        <div className="form-field"><label htmlFor="contactPhone">Contact number</label><input id="contactPhone" className="input-control" required maxLength={25} value={form.contactPhone} onChange={event => setForm({ ...form, contactPhone: event.target.value })} placeholder="+92 300 123 4567" /></div>
+        <div className="form-field"><label htmlFor="contactPhone">Contact number</label><input id="contactPhone" className="input-control" required maxLength={25} value={form.contactPhone} onChange={event => setForm({ ...form, contactPhone: event.target.value })} placeholder="+92 300 123 4567" /><small className="form-note">Our team uses this number only to coordinate your delivery or pickup.</small></div>
         <div className="form-field"><label htmlFor="customerNote">A note for the kitchen <span>(optional)</span></label><textarea id="customerNote" className="input-control" maxLength={500} value={form.customerNote} onChange={event => setForm({ ...form, customerNote: event.target.value })} placeholder="Allergies, delivery instructions or anything we should know…" /></div>
         <div className="checkout-step-heading"><span>03</span><div><h2>Payment</h2><p>Pay when your order reaches you or at the restaurant.</p></div></div>
         <div className="payment-options">
@@ -52,9 +52,9 @@ function CheckoutForm() {
         </div>
         {error && <div className="notice error">{error}</div>}
         <button className="btn btn-dark checkout-submit" type="submit" disabled={loading}>{loading ? "Placing your order…" : "Place order"} <span>↗</span></button>
-        <p className="form-note">No online payment is taken on this demo. Your order is confirmed by the restaurant team.</p>
+        <p className="form-note">Delivery charges, where applicable, are added by the restaurant. No online payment is taken here.</p>
       </div>
-      <aside className="checkout-summary"><span className="eyebrow">Your selection</span><h2>Order summary</h2>{items.map(item => <div className="checkout-item" key={item._id}><span className="checkout-quantity">{item.quantity}</span><span>{item.food?.name || "Menu item"}</span><strong>{money((item.food?.price || 0) * item.quantity)}</strong></div>)}<div className="summary-line"><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div className="summary-line"><span>Delivery</span><span className="summary-muted">{form.fulfillmentMethod === "pickup" ? "No delivery fee" : "Calculated by restaurant"}</span></div><div className="summary-total"><span>Total today</span><strong>{money(subtotal)}</strong></div></aside>
+      <aside className="checkout-summary"><span className="eyebrow">Your selection</span><h2>Order summary</h2>{items.map(item => <div className="checkout-item" key={item._id}><span className="checkout-quantity">{item.quantity}</span><span>{item.food?.name || "Menu item"}</span><strong>{money((item.food?.price || 0) * item.quantity)}</strong></div>)}<div className="summary-line"><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div className="summary-line"><span>Delivery</span><span className="summary-muted">{form.fulfillmentMethod === "pickup" ? "No delivery fee" : "Calculated by restaurant"}</span></div><div className="summary-total"><span>Order subtotal</span><strong>{money(subtotal)}</strong></div></aside>
     </form>
   );
 }
