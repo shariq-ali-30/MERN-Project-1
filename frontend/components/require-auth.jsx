@@ -27,7 +27,7 @@ export default function RequireAuth({ children, admin = false, staff = false }) 
         <div className="empty-state" role="status" aria-live="polite">
           <ShieldCheck size={30} aria-hidden="true" />
           <h3>Checking your access</h3>
-          <p>We're making sure this part of the restaurant is ready for your account.</p>
+          <p>We&apos;re making sure this part of the restaurant is ready for your account.</p>
           <Link href={user ? "/" : "/login"} className="btn btn-outline">{user ? "Back to the website" : "Go to sign in"}</Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clock3, HeartHandshake, Leaf, MapPin, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, HeartHandshake, Leaf } from "lucide-react";
 import FeaturedMenu from "@/components/featured-menu";
 
 export default function HomePage() {

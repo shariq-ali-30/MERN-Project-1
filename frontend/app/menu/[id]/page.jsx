@@ -44,7 +44,7 @@ export default function FoodDetailPage() {
   }
 
   if (loading) return <main className="df-container df-detail-wrap"><div className="df-skeleton" /></main>;
-  if (!food) return <main className="df-container df-detail-wrap"><div className="df-empty-state"><h2>We couldn't find that dish.</h2><p>{error || "It may have moved off the menu."}</p><Link href="/menu" className="df-btn df-btn-primary">Back to menu <ArrowRight size={15} /></Link></div></main>;
+  if (!food) return <main className="df-container df-detail-wrap"><div className="df-empty-state"><h2>We couldn&apos;t find that dish.</h2><p>{error || "It may have moved off the menu."}</p><Link href="/menu" className="df-btn df-btn-primary">Back to menu <ArrowRight size={15} /></Link></div></main>;
 
   return (
     <main className="df-container df-detail-wrap">

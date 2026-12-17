@@ -1,0 +1,2 @@
+/* Keep loading placeholders quiet and solid; no gradient or shimmer. */
+.df-skeleton { background: #edeae1; background-image: none; background-size: auto; animation: none; }

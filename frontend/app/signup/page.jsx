@@ -42,7 +42,7 @@ export default function SignupPage() {
   return (
     <AuthLayout
       eyebrow="A place at our table"
-      title={<>Let's get<br /><em>you settled in.</em></>}
+      title={<>Let&apos;s get<br /><em>you settled in.</em></>}
       description="Create your account to order from the menu, book a table and keep all your visits in one place."
     >
       <form className="auth-form" onSubmit={submit}>
@@ -59,7 +59,7 @@ export default function SignupPage() {
             <Mail size={17} aria-hidden="true" />
             <input id="email" className="input-control" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" value={form.email} onChange={event => setForm({ ...form, email: event.target.value })} />
           </div>
-          <small className="form-note">We'll send your six-digit verification code to this address.</small>
+          <small className="form-note">We&apos;ll send your six-digit verification code to this address.</small>
         </div>
         <div className="form-field">
           <label htmlFor="password">Create password</label>

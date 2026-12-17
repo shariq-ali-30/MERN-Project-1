@@ -25,32 +25,41 @@ export default function VerifyEmailPage() {
   const [resending, setResending] = useState(false);
 
   useEffect(() => {
+    let active = true;
     const address = window.sessionStorage.getItem(PENDING_EMAIL_KEY) || "";
-    if (!address) {
-      setMissingEmail(true);
-      setChecking(false);
-      return;
-    }
 
-    setEmail(address);
-    if (window.sessionStorage.getItem(SENT_EMAIL_KEY) === address) {
-      setSuccess("Your verification code has already been sent. Check your inbox.");
-      setChecking(false);
-      return;
-    }
+    Promise.resolve().then(() => {
+      if (!active) return;
+      if (!address) {
+        setMissingEmail(true);
+        setChecking(false);
+        return;
+      }
 
-    if (requestedRef.current) return;
-    requestedRef.current = true;
-    api("/auth/verify-email", { method: "POST", body: JSON.stringify({ email: address }) })
-      .then(result => {
-        window.sessionStorage.setItem(SENT_EMAIL_KEY, address);
-        setSuccess(result.message || "Your verification code is on its way.");
-      })
-      .catch(err => {
-        requestedRef.current = false;
-        setError(err.message || "We couldn't send the code. Please try again.");
-      })
-      .finally(() => setChecking(false));
+      setEmail(address);
+      if (window.sessionStorage.getItem(SENT_EMAIL_KEY) === address) {
+        setSuccess("Your verification code has already been sent. Check your inbox.");
+        setChecking(false);
+        return;
+      }
+
+      if (requestedRef.current) return;
+      requestedRef.current = true;
+      api("/auth/verify-email", { method: "POST", body: JSON.stringify({ email: address }) })
+        .then(result => {
+          if (!active) return;
+          window.sessionStorage.setItem(SENT_EMAIL_KEY, address);
+          setSuccess(result.message || "Your verification code is on its way.");
+        })
+        .catch(err => {
+          if (!active) return;
+          requestedRef.current = false;
+          setError(err.message || "We couldn't send the code. Please try again.");
+        })
+        .finally(() => { if (active) setChecking(false); });
+    });
+
+    return () => { active = false; };
   }, []);
 
   function updateDigit(index, rawValue) {
@@ -136,7 +145,7 @@ export default function VerifyEmailPage() {
     <AuthLayout eyebrow="One final step" title={<>Your inbox<br /><em>has the key.</em></>} description="Enter the six-digit code we sent to the email address you used when creating your account.">
       {missingEmail ? (
         <div className="auth-form">
-          <div className="notice error" role="alert">This tab doesn't have a pending sign-up email. Please return to sign up and we'll carry your email into verification automatically.</div>
+          <div className="notice error" role="alert">This tab doesn&apos;t have a pending sign-up email. Please return to sign up and we&apos;ll carry your email into verification automatically.</div>
           <Link className="auth-submit" href="/signup">Back to create account <ArrowRight size={16} /></Link>
           <div className="auth-bottom"><Link href="/login">Already verified? Sign in</Link></div>
         </div>
@@ -181,7 +190,7 @@ export default function VerifyEmailPage() {
           <button className="auth-submit" type="submit" disabled={checking || loading || code.join("").length !== 6}>
             {loading ? "Verifying code…" : "Verify email"} <ArrowRight size={16} />
           </button>
-          <div className="auth-bottom">Didn't receive a code? <button className="inline-button" type="button" onClick={resend} disabled={!email || checking || resending}>{resending ? "Sending…" : "Send a new code"}</button></div>
+          <div className="auth-bottom">Didn&apos;t receive a code? <button className="inline-button" type="button" onClick={resend} disabled={!email || checking || resending}>{resending ? "Sending…" : "Send a new code"}</button></div>
           <div className="auth-bottom"><Link href="/signup">Use a different email</Link></div>
         </form>
       )}

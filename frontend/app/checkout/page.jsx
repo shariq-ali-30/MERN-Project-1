@@ -38,8 +38,8 @@ function CheckoutForm() {
     <section className="df-success-card">
       <span className="df-success-mark"><CheckCircle2 size={31} /></span>
       <span className="df-eyebrow">Order received</span>
-      <h2>We'll take it from here.</h2>
-      <p>Your order <strong>{order.orderNumber}</strong> is with our team. We'll keep you updated as it makes its way from our kitchen to your table.</p>
+      <h2>We&apos;ll take it from here.</h2>
+      <p>Your order <strong>{order.orderNumber}</strong> is with our team. We&apos;ll keep you updated as it makes its way from our kitchen to your table.</p>
       <div className="df-summary-total"><span>Order total</span><strong>{money(order.totalAmount)}</strong></div>
       <button className="df-btn df-btn-primary" type="button" onClick={() => router.push("/account/orders")}>View your order <span>↗</span></button>
     </section>
@@ -63,7 +63,7 @@ function CheckoutForm() {
           </label>
           <label className={form.fulfillmentMethod === "pickup" ? "df-choice selected" : "df-choice"}>
             <input type="radio" name="fulfillmentMethod" value="pickup" checked={form.fulfillmentMethod === "pickup"} onChange={event => setForm({ ...form, fulfillmentMethod: event.target.value })} />
-            <span className="df-choice-icon"><ShoppingBag size={17} /></span><span><strong>I'll collect</strong><small>Pick up at the restaurant</small></span>
+            <span className="df-choice-icon"><ShoppingBag size={17} /></span><span><strong>I&apos;ll collect</strong><small>Pick up at the restaurant</small></span>
           </label>
         </div>
         {form.fulfillmentMethod === "delivery" && (
@@ -105,7 +105,7 @@ function CheckoutForm() {
 export default function CheckoutPage() {
   return (
     <>
-      <section className="df-checkout-head df-container"><span className="df-eyebrow">Almost around the table</span><h1>One last thing,<br /><em>then it's on its way.</em></h1><p>Check your selection, add a few details and our kitchen will get started.</p></section>
+      <section className="df-checkout-head df-container"><span className="df-eyebrow">Almost around the table</span><h1>One last thing,<br /><em>then it&apos;s on its way.</em></h1><p>Check your selection, add a few details and our kitchen will get started.</p></section>
       <RequireAuth><CheckoutForm /></RequireAuth>
     </>
   );

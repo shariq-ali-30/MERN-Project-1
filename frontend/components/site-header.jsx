@@ -45,10 +45,6 @@ export default function SiteHeader() {
     };
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setAccountOpen(false);
-  }, [pathname]);
 
   async function handleLogout() {
     await logout();

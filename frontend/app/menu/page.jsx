@@ -41,13 +41,13 @@ export default function MenuPage() {
         <div className="df-page-hero-inner">
           <div>
             <span className="df-eyebrow">Fresh from our kitchen</span>
-            <h1>Find something<br /><em>you'll love.</em></h1>
+            <h1>Find something<br /><em>you&apos;ll love.</em></h1>
             <p>Comforting favourites, thoughtful combinations and little surprises. Everything is prepared fresh when you order.</p>
           </div>
           <div className="df-page-hero-aside">
             <UtensilsCrossed size={22} />
             <strong style={{ display: "block", marginTop: 13, fontFamily: "Georgia, serif", fontSize: 19, fontWeight: 400 }}>Made fresh, never rushed.</strong>
-            <p style={{ marginTop: 6 }}>Choose a dish, add it to your bag and we'll take it from there.</p>
+            <p style={{ marginTop: 6 }}>Choose a dish, add it to your bag and we&apos;ll take it from there.</p>
           </div>
         </div>
       </section>
@@ -73,7 +73,7 @@ export default function MenuPage() {
         {loading ? (
           <div className="df-food-grid">{[1, 2, 3, 4, 5, 6].map(item => <div className="df-skeleton" key={item} />)}</div>
         ) : error ? (
-          <div className="df-empty-state"><h2>We couldn't load the menu.</h2><p>{error}</p><button className="df-btn df-btn-primary" onClick={() => window.location.reload()}>Try again</button></div>
+          <div className="df-empty-state"><h2>We couldn&apos;t load the menu.</h2><p>{error}</p><button className="df-btn df-btn-primary" onClick={() => window.location.reload()}>Try again</button></div>
         ) : filtered.length ? (
           <div className="df-food-grid">{filtered.map(food => <FoodCard key={food._id} food={food} />)}</div>
         ) : (

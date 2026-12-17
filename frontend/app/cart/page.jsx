@@ -43,7 +43,7 @@ function CartContent() {
       <span className="df-cart-empty-icon"><ShoppingBag size={26} /></span>
       <span className="df-eyebrow">A little something is missing</span>
       <h2>Your bag is taking a break.</h2>
-      <p>There is plenty of good food waiting in our kitchen. Find something that makes you hungry and we'll save it here.</p>
+      <p>There is plenty of good food waiting in our kitchen. Find something that makes you hungry and we&apos;ll save it here.</p>
       <Link href="/menu" className="df-btn df-btn-primary">Explore the menu <ArrowRight size={15} /></Link>
     </section>
   );

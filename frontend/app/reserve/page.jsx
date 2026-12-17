@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarDays, CheckCircle2, Clock3, Users } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3 } from "lucide-react";
 import RequireAuth from "@/components/require-auth";
 import { useAuth } from "@/components/providers";
 import { api, dateForInput } from "@/lib/api";
@@ -20,10 +20,12 @@ function ReservationForm() {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    const now = new Date();
-    setDateBounds({
-      today: dateForInput(now),
-      maxDate: dateForInput(new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000)),
+    Promise.resolve().then(() => {
+      const now = new Date();
+      setDateBounds({
+        today: dateForInput(now),
+        maxDate: dateForInput(new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000)),
+      });
     });
   }, []);
 
@@ -60,7 +62,7 @@ function ReservationForm() {
     <form onSubmit={submit}>
       <div className="df-reserve-fields">
         <div className="df-field"><label htmlFor="customerName">Your name</label><input id="customerName" className="df-input" name="customerName" value={form.customerName} onChange={update} required minLength={2} maxLength={80} placeholder="How should we welcome you?" /></div>
-        <div className="df-field"><label htmlFor="phone">Contact number</label><input id="phone" className="df-input" name="phone" type="tel" value={form.phone} onChange={update} required maxLength={25} placeholder="+92 300 123 4567" /><small className="df-help">We'll use this only if we need to confirm a detail.</small></div>
+        <div className="df-field"><label htmlFor="phone">Contact number</label><input id="phone" className="df-input" name="phone" type="tel" value={form.phone} onChange={update} required maxLength={25} placeholder="+92 300 123 4567" /><small className="df-help">We&apos;ll use this only if we need to confirm a detail.</small></div>
         <div className="df-field"><label htmlFor="guests">Number of guests</label><select id="guests" className="df-input" name="guests" value={form.guests} onChange={update}>{Array.from({ length: 20 }, (_, index) => index + 1).map(number => <option key={number} value={number}>{number} {number === 1 ? "guest" : "guests"}</option>)}</select></div>
         <div className="df-field"><label htmlFor="reservationDate">Date</label><input id="reservationDate" type="date" className="df-input" name="reservationDate" value={form.reservationDate} onChange={update} required min={dateBounds.today} max={dateBounds.maxDate} /></div>
         <div className="df-field"><label htmlFor="reservationTime">Time</label><select id="reservationTime" className="df-input" name="reservationTime" value={form.reservationTime} onChange={update}>{times.map(time => <option key={time} value={time}>{time}</option>)}</select></div>
@@ -76,14 +78,14 @@ function ReservationForm() {
 export default function ReservePage() {
   return (
     <>
-      <section className="df-page-hero"><div className="df-page-hero-inner"><div><span className="df-eyebrow">We will keep a seat for you</span><h1>A table for<br /><em>good company.</em></h1><p>Tell us when you would like to visit. We'll do our best to make the moment feel special.</p></div></div></section>
+      <section className="df-page-hero"><div className="df-page-hero-inner"><div><span className="df-eyebrow">We will keep a seat for you</span><h1>A table for<br /><em>good company.</em></h1><p>Tell us when you would like to visit. We&apos;ll do our best to make the moment feel special.</p></div></div></section>
       <section className="df-container df-reserve-layout">
         <div className="df-reserve-story">
           <Image src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=88" alt="Warm and welcoming restaurant dining room" fill sizes="(max-width: 820px) 100vw, 42vw" unoptimized />
           <div className="df-reserve-overlay">
             <span className="df-eyebrow">Come on in</span>
             <h2>Make yourself<br />at home.</h2>
-            <p>For an easy lunch, a family gathering or an evening with friends, we'd love to have you around our table.</p>
+            <p>For an easy lunch, a family gathering or an evening with friends, we&apos;d love to have you around our table.</p>
             <div className="df-reserve-details">
               <div><strong><Clock3 size={13} /> Opening hours</strong><small>Every day · 12 pm – 11 pm</small></div>
               <div><strong><CalendarDays size={13} /> Plan ahead</strong><small>Reservations up to 90 days ahead</small></div>
@@ -93,7 +95,7 @@ export default function ReservePage() {
         <div className="df-reserve-card">
           <span className="df-eyebrow">The details</span>
           <h2>Request your table</h2>
-          <p>A few details and we'll take it from here.</p>
+          <p>A few details and we&apos;ll take it from here.</p>
           <RequireAuth><ReservationForm /></RequireAuth>
         </div>
       </section>
