@@ -1,38 +1,32 @@
 "use client";
 
-import Image from "next/image";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { api } from "@/lib/api";
 import FoodCard from "@/components/food-card";
-
-const previews = [
-  { name: "Charred chicken & herb rice", description: "Green chutney, pickled onion, warm basmati", price: 1450, image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=85" },
-  { name: "Slow-roasted tomato pasta", description: "Fresh basil, parmesan, olive oil", price: 1650, image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900&q=85" },
-  { name: "Smoky garden flatbread", description: "Roasted vegetables, whipped feta, za'atar", price: 1250, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=85" },
-];
+import { api } from "@/lib/api";
 
 export default function FeaturedMenu() {
   const [foods, setFoods] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    api("/foods?featured=true&limit=3").then(result => setFoods(result.foods || [])).catch(() => setFoods([]));
+    let active = true;
+    api("/foods?limit=4")
+      .then(result => { if (active) setFoods((result.foods || []).slice(0, 3)); })
+      .catch(() => {})
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
-  return (
-    <div className="dish-grid">
-      {foods.length > 0 ? foods.slice(0, 3).map(food => <FoodCard key={food._id} food={food} featured />) :
-        previews.map((food, index) => (
-          <article className="food-card preview-card" key={food.name}>
-            <Link href="/menu" className="food-image-wrap"><Image src={food.image} alt={food.name} fill sizes="(max-width: 760px) 38vw, 30vw" unoptimized className="food-image" /><span className="food-tag">{index === 0 ? "A guest favourite" : "From our kitchen"}</span></Link>
-            <div className="food-card-content">
-              <div className="food-card-heading"><div><h3>{food.name}</h3><p>{food.description}</p></div><strong>Rs. {food.price.toLocaleString("en-PK")}</strong></div>
-              <div className="food-card-bottom"><span className="prep-time">Made fresh to order</span><Link href="/menu" className="add-food-button">Explore <ArrowRight size={14} /></Link></div>
-            </div>
-          </article>
-        ))
-      }
+  if (loading) return <div className="df-featured-grid">{[1, 2, 3].map(item => <div className="df-skeleton" key={item} />)}</div>;
+  if (!foods.length) return (
+    <div className="df-empty-state">
+      <h2>Our kitchen is getting ready.</h2>
+      <p>The menu will be here shortly. In the meantime, reserve a table and come say hello.</p>
+      <Link href="/reserve" className="df-btn df-btn-primary">Reserve a table <ArrowRight size={15} /></Link>
     </div>
   );
+
+  return <div className="df-featured-grid">{foods.map((food, index) => <FoodCard key={food._id} food={food} featured={index === 0} />)}</div>;
 }

@@ -2,16 +2,21 @@ import Image from "next/image";
 
 export default function AuthLayout({ eyebrow, title, description, children }) {
   return (
-    <section className="auth-page">
-      <div className="auth-visual">
-        <Image src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1400&q=85" alt="Fresh food prepared for sharing" fill sizes="(max-width: 760px) 100vw, 50vw" unoptimized />
-        <div className="auth-visual-caption"><span className="eyebrow eyebrow-light">A seat at our table</span><h2>Good things<br />bring us together.</h2><p>Thoughtful food and a warm welcome, every time.</p></div>
+    <section className="df-auth-wrap">
+      <div className="df-auth-visual">
+        <Image src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1500&q=88" alt="Fresh food arranged for sharing around the table" fill sizes="(max-width: 820px) 100vw, 45vw" unoptimized />
+        <div className="df-auth-visual-copy">
+          <div className="df-auth-brand">SAFFRON <span>&</span> STONE</div>
+          <span className="df-eyebrow" style={{ color: "#e1c98f" }}>A seat at our table</span>
+          <h2>Good things<br />bring us together.</h2>
+          <p>Thoughtful food, a warm welcome and a little more time for the people around you.</p>
+        </div>
       </div>
-      <div className="auth-panel">
-        <div className="auth-form-wrap">
-          <span className="eyebrow">{eyebrow}</span>
+      <div className="df-auth-panel">
+        <div className="df-auth-content">
+          <span className="df-eyebrow">{eyebrow}</span>
           <h1>{title}</h1>
-          <p>{description}</p>
+          <p className="df-auth-intro">{description}</p>
           {children}
         </div>
       </div>

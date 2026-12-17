@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LayoutDashboard, Utensils, ListTree, ClipboardList, CalendarDays, Users, Store, ExternalLink, LogOut, Menu, X } from "lucide-react";
+import { CalendarDays, ClipboardList, ExternalLink, LayoutDashboard, ListTree, LogOut, Menu, Store, Utensils, Users, X } from "lucide-react";
 import RequireAuth from "@/components/require-auth";
 import { useAuth } from "@/components/providers";
 
@@ -16,7 +16,6 @@ const links = [
   { href: "/admin/users", label: "Customers & staff", icon: Users },
   { href: "/admin/restaurant", label: "Restaurant profile", icon: Store },
 ];
-
 const staffPaths = ["/admin/orders", "/admin/reservations"];
 
 export default function AdminShell({ children, title = "" }) {
@@ -50,39 +49,40 @@ export default function AdminShell({ children, title = "" }) {
 
   return (
     <RequireAuth staff>
-      <div className="admin-layout">
-        {mobileOpen && <button type="button" className="admin-sidebar-backdrop" aria-label="Close workspace navigation" onClick={() => setMobileOpen(false)} />}
-        <aside className={mobileOpen ? "admin-sidebar open" : "admin-sidebar"} aria-label="Workspace navigation">
-          <Link href="/admin" className="admin-brand" onClick={() => setMobileOpen(false)}>
-            <span className="brand-mark">S<span>&</span>S</span>
+      <div className="df-admin-layout">
+        {mobileOpen && <button type="button" className="df-admin-backdrop" aria-label="Close workspace navigation" onClick={() => setMobileOpen(false)} />}
+        <aside className={mobileOpen ? "df-admin-sidebar open" : "df-admin-sidebar"} aria-label="Workspace navigation">
+          <Link href="/admin" className="df-admin-brand" onClick={() => setMobileOpen(false)}>
+            <span className="df-brand-mark">S<span>&</span>S</span>
             <span>SAFFRON & STONE<small>{isAdmin ? "ADMIN WORKSPACE" : "TEAM WORKSPACE"}</small></span>
           </Link>
-          <div className="admin-side-label">WORKSPACE</div>
-          <nav className="admin-side-nav">
+          <div className="df-admin-label">WORKSPACE</div>
+          <nav className="df-admin-nav">
             {visibleLinks.map(item => {
               const Icon = item.icon;
               const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href + "/"));
-              return <Link key={item.href} href={item.href} className={active ? "admin-side-link active" : "admin-side-link"} onClick={() => setMobileOpen(false)}><Icon size={17} strokeWidth={1.8} />{item.label}</Link>;
+              return <Link key={item.href} href={item.href} className={active ? "df-admin-link active" : "df-admin-link"} onClick={() => setMobileOpen(false)}><Icon size={17} strokeWidth={1.8} />{item.label}</Link>;
             })}
           </nav>
-          <div className="admin-sidebar-bottom">
-            <Link href="/" className="admin-side-link"><ExternalLink size={16} /> View website</Link>
-            <button className="admin-side-link" onClick={handleLogout}><LogOut size={16} /> Sign out</button>
-            <div className="admin-user">
-              <span className="admin-user-avatar">{(user?.username || "A").slice(0, 1).toUpperCase()}</span>
+          <div className="df-admin-sidebar-bottom">
+            <Link href="/" className="df-admin-link"><ExternalLink size={16} /> View website</Link>
+            <button type="button" className="df-admin-link" onClick={handleLogout}><LogOut size={16} /> Sign out</button>
+            <div className="df-admin-user">
+              <span className="df-admin-user-avatar">{(user?.username || "A").slice(0, 1).toUpperCase()}</span>
               <div><strong>{user?.username}</strong><small>{isAdmin ? "Administrator" : "Restaurant team"}</small></div>
             </div>
           </div>
         </aside>
-        <div className="admin-main">
-          <header className="admin-topbar">
-            <button className="admin-mobile-toggle" onClick={() => setMobileOpen(value => !value)} aria-label={mobileOpen ? "Close workspace navigation" : "Open workspace navigation"} aria-expanded={mobileOpen}>
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+
+        <div className="df-admin-main">
+          <header className="df-admin-topbar">
+            <button type="button" className="df-admin-mobile-toggle" onClick={() => setMobileOpen(value => !value)} aria-label={mobileOpen ? "Close workspace navigation" : "Open workspace navigation"} aria-expanded={mobileOpen}>
+              {mobileOpen ? <X size={19} /> : <Menu size={19} />}
             </button>
-            <div><span className="admin-breadcrumb">Workspace /</span> <strong>{pageTitle}</strong></div>
-            <Link href="/" className="admin-view-site">View website <ExternalLink size={14} /></Link>
+            <div><span className="df-admin-breadcrumb">Workspace / </span><strong>{pageTitle}</strong></div>
+            <Link href="/" className="df-admin-view">View website <ExternalLink size={13} /></Link>
           </header>
-          <div className="admin-content">
+          <div className="df-admin-content">
             {isStaffOnly && !allowedForStaff ? (
               <div className="empty-state"><h3>Opening your team workspace</h3><p>Taking you to the orders and reservations assigned to the restaurant team.</p></div>
             ) : children}

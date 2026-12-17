@@ -1,13 +1,14 @@
 import "./globals.css";
+import "./experience.css";
 import { Providers } from "@/components/providers";
 import SiteChrome from "@/components/site-chrome";
 
 export const metadata = {
   title: {
-    default: "Saffron & Stone | A little more around the table",
+    default: "Saffron & Stone | Good food, good company",
     template: "%s | Saffron & Stone",
   },
-  description: "Thoughtful food, warm hospitality and unhurried moments. Explore our menu, order online or reserve your table in Karachi.",
+  description: "A welcoming neighbourhood kitchen in Karachi. Explore our menu, order freshly prepared food, or reserve a table.",
 };
 
 export default function RootLayout({ children }) {
